@@ -1128,10 +1128,14 @@ where
 
         let balance_increments =
             post_block_balance_increments::<Header>(&self.spec, self.evm.block(), &[], None);
+        // Sort balance increments by address for deterministic ordering (required for ZisK hints).
+        let mut balance_increments_sorted: Vec<_> =
+            balance_increments.clone().into_iter().collect();
+        balance_increments_sorted.sort_unstable_by_key(|(addr, _)| **addr);
         // increment balances; the DB-level state hook (if any) fires via the commit inside.
         self.evm
             .db_mut()
-            .increment_balances(balance_increments)
+            .increment_balances(balance_increments_sorted)
             .map_err(|_| BlockValidationError::IncrementBalanceFailed)?;
 
         Ok((
