@@ -50,7 +50,7 @@ arbitrary = { workspace = true, features = ["derive"], optional = true }
 # `serde` feature
 serde = { workspace = true, optional = true }
 alloy-serde = { workspace = true, optional = true }
-ziskos = { git = "https://github.com/0xPolygonHermez/zisk.git", tag = "v1.0.0-alpha", optional = true }
+ziskos = { git = "https://github.com/0xPolygonHermez/zisk.git", rev = "fbbc69bcd2ea9a78d1a438b4a897bc48ff0b00a3", optional = true }
 
 # `test-utils` feature
 spin = { workspace = true, optional = true }
