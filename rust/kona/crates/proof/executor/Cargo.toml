@@ -57,7 +57,7 @@ alloy-transport = { workspace = true, optional = true }
 alloy-transport-http = { workspace = true, optional = true }
 
 # ZisK cycle-tracker profiling (guest-only), mirrors kona-derive's optional ziskos dep.
-ziskos = { git = "https://github.com/0xPolygonHermez/zisk.git", rev = "459062ca8261ea6e7a522c18036fd4042844f992", optional = true }
+ziskos = { git = "https://github.com/0xPolygonHermez/zisk.git", rev = "fbbc69bcd2ea9a78d1a438b4a897bc48ff0b00a3", optional = true }
 
 # Mirrors the optional `test-utils` feature deps so `cargo test -p kona-executor`
 # compiles the `test_utils` module (and the post-exec unit tests in `core`) without
