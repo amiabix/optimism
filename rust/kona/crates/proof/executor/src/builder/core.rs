@@ -313,7 +313,17 @@ where
         };
         let executor = self.factory.create_executor(evm, ctx);
 
+        #[cfg(feature = "cycle-tracker")]
+        {
+            ziskos::profile_report_start!(exec_revm);
+            ziskos::profile_report_steps_start!(exec_revm);
+        }
         let ex_result = executor.execute_block(transactions.iter())?;
+        #[cfg(feature = "cycle-tracker")]
+        {
+            ziskos::profile_report_steps_end!(exec_revm);
+            ziskos::profile_report_end!(exec_revm);
+        }
 
         info!(
             target: "block_builder",
