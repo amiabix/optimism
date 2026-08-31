@@ -39,7 +39,17 @@ where
         let timestamp = block_env.timestamp.saturating_to::<u64>();
 
         // Compute the roots for the block header.
+        #[cfg(feature = "cycle-tracker")]
+        {
+            ziskos::profile_report_start!(exec_state_root);
+            ziskos::profile_report_steps_start!(exec_state_root);
+        }
         let state_root = self.trie_db.state_root(&bundle)?;
+        #[cfg(feature = "cycle-tracker")]
+        {
+            ziskos::profile_report_steps_end!(exec_state_root);
+            ziskos::profile_report_end!(exec_state_root);
+        }
         let transactions_root = ordered_trie_with_encoder(
             // SAFETY: The OP Stack protocol will never generate a payload attributes with an empty
             // transactions field. Panicking here is the desired behavior, as it indicates a severe
@@ -48,12 +58,22 @@ where
             |tx, buf| buf.put_slice(tx.as_ref()),
         )
         .root();
+        #[cfg(feature = "cycle-tracker")]
+        {
+            ziskos::profile_report_start!(exec_receipts_root);
+            ziskos::profile_report_steps_start!(exec_receipts_root);
+        }
         let receipts_root = compute_receipts_root(
             self.factory.receipt_builder(),
             &ex_result.receipts,
             self.config,
             timestamp,
         );
+        #[cfg(feature = "cycle-tracker")]
+        {
+            ziskos::profile_report_steps_end!(exec_receipts_root);
+            ziskos::profile_report_end!(exec_receipts_root);
+        }
         let withdrawals_root = if self.config.is_isthmus_active(timestamp) {
             Some(self.message_passer_account()?)
         } else if self.config.is_canyon_active(timestamp) {
